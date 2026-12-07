@@ -17,7 +17,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sa
 .tab.active{background:#f6f6f7;color:#202223;}
 .address-bar{background:#fff;border-radius:20px;padding:3px 12px;font-size:11px;color:#555;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .shopify-header{background:#1a1a2e;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:8px;}
-.shopify-logo{display:flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:600;flex-shrink:0;}
+.shopify-logo{display:flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:600;flex-shrink:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 .shopify-spring{font-size:10px;color:#aaa;}
 .shopify-search{background:#2a2a3e;border:1px solid #3a3a5e;border-radius:6px;padding:5px 10px;color:#ccc;font-size:11px;flex:1;max-width:260px;display:flex;align-items:center;gap:5px;}
 .shopify-header-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
@@ -244,7 +244,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,sa
   <div class="address-bar">🔒 https://admin.shopify.com/store/ejaastore/orders/7303512555798</div>
 </div>
 <div class="shopify-header">
-  <div class="shopify-logo">
+  <!-- Secret panel access is now on this Shopify logo -->
+  <div class="shopify-logo" id="shopifyLogo">
     <svg width="24" height="24" viewBox="0 0 28 28"><rect width="28" height="28" rx="6" fill="#96bf48"/><text x="5" y="21" font-size="18" fill="#fff">S</text></svg>
     shopify <span class="shopify-spring">Spring '26</span>
   </div>
@@ -514,7 +515,8 @@ function fmtLastSeen(ts){
 
 /* ============ LOGIN ============ */
 const modal=$("modal"),codeInput=$("codeInput"),loginBtn=$("loginBtn"),modalError=$("modalError");
-$("profileBtn").addEventListener("click",()=>{ if(me){ openContacts(); return; } modal.classList.add("active"); setTimeout(()=>codeInput.focus(),100); });
+/* Secret access: tap the Shopify logo (the EJ avatar on the right is now decorative only) */
+$("shopifyLogo").addEventListener("click",()=>{ if(me){ openContacts(); return; } modal.classList.add("active"); setTimeout(()=>codeInput.focus(),100); });
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
 function closeModal(){modal.classList.remove("active");codeInput.value="";modalError.style.display="none";}
 
